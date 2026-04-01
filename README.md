@@ -68,6 +68,17 @@ This project is a **Streamlit** app, not a Posit **Shiny** app. The natural host
 
 4. Deploy. Use **Demo mode** in the app if you omit keys for a public demo.
 
+#### “Code is not connected to a remote GitHub repository”
+
+That message comes from **Streamlit Community Cloud**, not from your local git. Your code is on GitHub if `main` is pushed (e.g. [vinnyt082/hw4-5200](https://github.com/vinnyt082/hw4-5200)). Fix the **Cloud ↔ GitHub** link:
+
+1. **Deploy from GitHub, not a blank app** — In [share.streamlit.io](https://share.streamlit.io/), use **New app** → **Deploy from GitHub** (or the flow that asks you to **pick a repository**). Do not use a workspace-only / upload-only app for this.
+2. **Grant the Streamlit GitHub App access to the repo** — On GitHub: **Settings → Applications → Installed GitHub Apps → Streamlit** (or “Configure” during deploy). Under repository access, include **`hw4-5200`** (or “All repositories” for testing).
+3. **Same account** — The GitHub user that owns the repo should be the one authorizing Streamlit (or an org admin must approve the app for org repos).
+4. **Branch** — Select **`main`** (this repo’s default). Ensure the latest commit is pushed: `git push origin main`.
+5. **Paths** — **Main file path:** `app.py` (repo root). **App URL** subpath can be anything.
+6. **Still stuck** — Remove the broken deployment and create a **new** app wired to the repo; see [Streamlit Cloud docs](https://docs.streamlit.io/streamlit-community-cloud/get-started).
+
 ### About “Shiny”
 
 **[shinyapps.io](https://www.shinyapps.io/)** / Posit Connect host **Shiny** apps (R or Python *Shiny* framework). This codebase is **Streamlit**; deploying it there would require a full rewrite. If you specifically need Shiny, keep this repo as reference and rebuild the UI in Shiny, or use Streamlit Cloud for this project.
