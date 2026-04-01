@@ -1,0 +1,14 @@
+# Core app + Google Gemini (AI Studio)
+streamlit>=1.40.0
+python-dotenv>=1.0.1
+google-genai>=1.40.0
+pillow>=10.3.0
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+
+# In-app audio recording (same idea as starter Whisper demo)
+audio-recorder-streamlit>=0.0.10
+
+# Optional: local Whisper fallback — install separately (pulls PyTorch; large):
+#   pip install openai-whisper torch
+# Enable with USE_WHISPER_TRANSCRIPTION=true in .env
